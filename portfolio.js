@@ -1,5 +1,19 @@
 
 (() => {
+  const languages = document.querySelector('.languages');
+  const closeIfOutside = event => {
+    if (languages.open && !languages.contains(event.target)) languages.open = false;
+  };
+  document.addEventListener('click', closeIfOutside);
+  document.addEventListener('focusin', closeIfOutside);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && languages.open) {
+      languages.open = false;
+      languages.querySelector('summary').focus();
+    }
+  });
+  window.addEventListener('pageshow', () => { languages.open = false; });
+
   const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
   const sections = navLinks
     .map((link) => document.querySelector(link.getAttribute('href')))
